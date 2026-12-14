@@ -5,7 +5,7 @@
 #include "YN2410.h"
 #include "YN2410_Control.h"
 
-#define Rx_mode 0 /* 1: ESB 接收模式（自动回发 ACK 载荷），0: ESB 发送模式（接收 ACK 载荷） */
+#define Rx_mode 1 /* 1: ESB 接收模式（自动回发 ACK 载荷），0: ESB 发送模式（接收 ACK 载荷） */
 
 /*------------------------------------------functions-------------------------------------------*/
 u32 send_data_cnt = 0x00;

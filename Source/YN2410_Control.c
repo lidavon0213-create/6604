@@ -157,59 +157,45 @@ u8 Rf_Server_Rx_Ack(u8 *rx_buff, u8 *ack_tx_buff, u8 data_len)
 
 	yn2410_last_fifo_status = YN2410_Read_FIFO_STATUS();	//debug
 
-	YN2410_CeOn_By_Order();
-	while (1)
+
+	if (std_gpio_get_input_pin(IRQ_PORT, IRQ_PIN) == 0)
 	{
-		if (std_gpio_get_input_pin(IRQ_PORT, IRQ_PIN) == 0)
+		std_delayms(1); /* 等待芯片自动回发 ACK 及载荷完成 */
+
+		yn2410_last_status = YN2410_Read_reg(R_REGISTER + STATUS);
+
+		if (yn2410_last_status & RX_DR_MASK)
 		{
-			std_delayms(1); /* 等待芯片自动回发 ACK 及载荷完成 */
+			rev_flag = 1;
+			Rx_Irq_Cnt = 0;
+			rx_valid_packet_received = 1; /* 首次正确收包后永久关闭 RX 超时复位机制 */
+			error_cnt = 0;
 
-			yn2410_last_status = YN2410_Read_reg(R_REGISTER + STATUS);
-
-			if (yn2410_last_status & RX_DR_MASK)
+			if (rx_buff != NULL)
 			{
-				rev_flag = 1;
-				Rx_Irq_Cnt = 0;
-				rx_valid_packet_received = 1; /* 首次正确收包后永久关闭 RX 超时复位机制 */
-				error_cnt = 0;
-
-				if (rx_buff != NULL)
-				{
-					YN2410_Read_RxData(rx_buff, data_len);
-					std_delayus(50);
-				}
+				YN2410_Read_RxData(rx_buff, data_len);
+				std_delayus(50);
 			}
-			else if (!rx_valid_packet_received && (Rx_Irq_Cnt < 0xFFFF))
-			{
-				Rx_Irq_Cnt++;
-			}
-
-			yn2410_last_fifo_status = YN2410_Read_FIFO_STATUS();	//debug
-			break;
 		}
 
-		if (i > YN2410_RX_IRQ_TIMEOUT_100US)
-		{
-			if (!rx_valid_packet_received && (Rx_Irq_Cnt < 0xFFFF))
-			{
-				Rx_Irq_Cnt++;
-			}
+		yn2410_last_fifo_status = YN2410_Read_FIFO_STATUS();	//debug
 
-			break;
-		}
-
-		i++;
+		YN2410_ClearIrq();
 		std_delayus(100);
+
+		YN2410_CeOff_By_Order();
+		std_delayus(100);
+
+		YN2410_Clear_RxFifo();
+		YN2410_Clear_TxFifo();
+
+		YN2410_CeOn_By_Order();
+		std_delayus(100);
+
 	}
 
-	YN2410_ClearIrq();
-	std_delayus(100);
 
-	YN2410_CeOff_By_Order();
-	std_delayus(100);
 
-	YN2410_Clear_RxFifo();
-	YN2410_Clear_TxFifo();
 
 	return rev_flag;
 }
