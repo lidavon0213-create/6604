@@ -197,6 +197,7 @@ extern u8 yn2410_last_status;       /* 最近一次中断读取到的 STATUS 寄
 extern u8 yn2410_last_fifo_status;  /* 最近一次中断读取到的 FIFO_STATUS 寄存器值 */
 
 void YN2410_power_on_success(void);
+void YN2410_SpiSelfCheck(void);
 void YN2410_init(void);
 void YN2410_TxInit(void);
 void YN2410_RxInit(void);

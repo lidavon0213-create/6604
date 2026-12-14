@@ -1,5 +1,6 @@
 #include "YN2410_Control.h"
 #include "stdio.h"
+#include <string.h>
 
 unsigned char Rf_data_buff[20] = {0x00};
 unsigned char Rf_ack_rx_buff[20] = {0x00};
@@ -300,9 +301,9 @@ static void YN2410_RxCoreInit(void)
 	YN2410_Write_buff(W_REGISTER + AFE, data_buff, 7);
 	std_delayms(2);
 
-	/* MISC：读-改-写，与参考 ESB RX 保持一致 */
+	/* MISC：读-改-写，与参考 ESB RX 保持一致，并置位 bit0 (STB_MODE=1) 启用 STB3 */
 	YN2410_Read_buff(R_REGISTER + MISC, data_buff, 7);
-	data_buff[0] |= 0x10;	/* 使能白化 */
+	data_buff[0] |= 0x11;	/* bit4: 使能白化, bit0: 启用 STB3 */
 	data_buff[4] = (data_buff[4] & 0xF8) | lead_code_len;	// 1 字节前导码
 	data_buff[6] = 0x60;
 	YN2410_Write_buff(W_REGISTER + MISC, data_buff, 7);
@@ -508,8 +509,11 @@ u8 YN2410_Check_Order_Flag(void)
 
 void YN2410_Set_RxMode(void)
 {
+	/* 先进入 STB1 (PWR_UP=1, EN_PM=0) 等待晶振起振，再置位 EN_PM=1 (0xBF) 切换至 STB3 */
 	YN2410_Write_reg(W_REGISTER + CONFIG, 0x3F);
-	std_delayms(10);
+	std_delayms(5);
+	YN2410_Write_reg(W_REGISTER + CONFIG, 0xBF); /* EN_PM=1: 进入 STB3，需等待 >50us 再跳转其它模式 */
+	std_delayms(1);
 }
 
 void YN2410_Set_TxMode(void)
@@ -626,22 +630,26 @@ void YN2410_Write_TxData_NoAck(u8 *databuff, u8 datalen)
 	YN2410_Write_buff(W_TX_PAYLOAD_NOACK, databuff, datalen);
 }
 
-void YN2410_power_on_success(void)
+
+
+/* SPI 自检：向 RX_ADDR_P0 (0x0A) 写入 AA BB CC DD EE 并回读比对，不一致则延时 450ms 重试 */
+void YN2410_SpiSelfCheck(void)
 {
-	u8 flag = 0;
+	u8 write_buff[5] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE};
+	u8 read_buff[5] = {0x00};
+
 	while (1)
 	{
-		flag = YN2410_Read_reg(R_REGISTER + CONFIG);
-		if (flag)
+		memset(read_buff, 0x00, sizeof(read_buff));
+		YN2410_Write_buff(W_REGISTER + RX_ADDR_P0, write_buff, 5);
+		YN2410_Read_buff(R_REGISTER + RX_ADDR_P0, read_buff, 5);
+
+		if (memcmp(write_buff, read_buff, 5) == 0)
 		{
-			YN2410_Write_reg(W_REGISTER + CONFIG, 0x10);
-			flag = YN2410_Read_reg(R_REGISTER + CONFIG);
-			if (flag == 0x10)
-			{
-				break;
-			}
+			break;
 		}
-		std_delayus(100);
+
+		std_delayms(450);
 	}
 }
 

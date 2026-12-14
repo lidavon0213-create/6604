@@ -42,15 +42,14 @@ int main(void)
 	uart_init();
 	bsp_uart_set_half_duplex(UART1);
 
-	std_delayms(600);	// 上电延时 200ms
-
-	YN2410_power_on_success();
+	std_delayms(450);	// 上电延时 450ms
+	YN2410_SpiSelfCheck();
 
 #if Rx_mode
-	YN2410_RxInit();
+		YN2410_RxInit();
 	//printf("YN2410 ESB RX init successful!\n");
 #else
-	YN2410_TxInit();
+		YN2410_TxInit();
 	Rf_Data_Buff_Init(Rf_data_buff);
 	//printf("YN2410 ESB TX init successful!\n");
 #endif
