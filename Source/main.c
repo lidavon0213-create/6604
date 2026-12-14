@@ -42,7 +42,7 @@ int main(void)
 	uart_init();
 	bsp_uart_set_half_duplex(UART1);
 
-	std_delayms(200);	// 上电延时 200ms
+	std_delayms(600);	// 上电延时 200ms
 
 	YN2410_power_on_success();
 
