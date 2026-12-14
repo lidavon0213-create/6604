@@ -1,0 +1,34 @@
+{
+    "configurations": [
+        {
+            "name": "CIU32F003",
+            "includePath": [
+                "${workspaceFolder}/Include",
+                "${workspaceFolder}/../Drivers/CIU32F003_Lib/Include",
+                "${workspaceFolder}/../Drivers/CMSIS/Core",
+                "${workspaceFolder}/../Drivers/CMSIS/Device",
+                "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include"
+            ],
+            "defines": [
+                "CIU32F003",
+                "__ARMCC_VERSION=6220000"
+            ],
+            "compilerPath": "",
+            "cStandard": "c99",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-clang-arm",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/Source",
+                    "${workspaceFolder}/Include",
+                    "${workspaceFolder}/../Drivers/CIU32F003_Lib/Source",
+                    "${workspaceFolder}/../Drivers/CIU32F003_Lib/Include",
+                    "${workspaceFolder}/../Drivers/CMSIS/Core",
+                    "${workspaceFolder}/../Drivers/CMSIS/Device"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            }
+        }
+    ],
+    "version": 4
+}

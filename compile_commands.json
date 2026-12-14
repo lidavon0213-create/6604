@@ -1,0 +1,398 @@
+﻿[
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/common.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/common.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/main.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/main.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/Play_Game.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/Play_Game.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/Software_Spi.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/Software_Spi.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/uart_bsp.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/uart_bsp.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/YN2410.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/YN2410.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/YN2410_Control.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Source/YN2410_Control.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_adc.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_adc.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_comp.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_comp.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_crc.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_crc.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_exti.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_exti.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_flash.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_flash.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_gpio.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_gpio.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_i2c.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_i2c.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_lptim.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_lptim.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_pmu.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_pmu.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_rcc.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_rcc.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_spi.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_spi.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_tim.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_tim.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_uart.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Source/ciu32f003_std_uart.c"
+                      ]
+    },
+    {
+        "directory":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame",
+        "file":  "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device/system_ciu32f003.c",
+        "arguments":  [
+                          "C:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/bin/armclang.exe",
+                          "--target=arm-arm-none-eabi",
+                          "-mcpu=cortex-m0plus",
+                          "-DCIU32F003",
+                          "-std=c99",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/PlayGame/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CIU32F003_Lib/Include",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Core",
+                          "-ID:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device",
+                          "-IC:/Users/71031/AppData/Local/Keil_v5/ARM/ARMCLANG/include",
+                          "-c",
+                          "D:/BMR710/Demo_1710B/CIU32F003_M0_BMR710/CIU32F003_M0_BMR710/CIU32F003B/CIU32F003B/CIU32F003_STDLib_普发新能源_H1.1/Drivers/CMSIS/Device/system_ciu32f003.c"
+                      ]
+    }
+]
