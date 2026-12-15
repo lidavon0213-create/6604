@@ -1,4 +1,4 @@
-﻿/*------------------------------------------includes--------------------------------------------*/
+/*------------------------------------------头文件引用------------------------------------------*/
 #include "main.h"
 #include "stdio.h"
 #include <string.h>
@@ -7,19 +7,30 @@
 
 #define Rx_mode 1 /* 1: ESB 接收模式（自动回发 ACK 载荷），0: ESB 发送模式（接收 ACK 载荷） */
 
-/*------------------------------------------functions-------------------------------------------*/
+/*------------------------------------------全局变量--------------------------------------------*/
 u32 send_data_cnt = 0x00;
 u8 irq_status = 0x00;
 u8 Tx_cnt = 0x00;
 
+/**
+ * 功能：重定向标准输出字符到 UART1 发送寄存器
+ * 参数：ch 待发送字符；f 文件流指针
+ * 返回值：已发送的字符
+ */
 int fputc(int ch, FILE *f)
 {
 	while (!std_uart_get_flag(UART1, UART_FLAG_TXE))
-		;
+	{
+	}
 	std_uart_tx_write_data(UART1, ch);
 	return ch;
 }
 
+/**
+ * 功能：EXTI4~7 外部中断服务函数，响应按键中断并置位标志
+ * 参数：无
+ * 返回值：无
+ */
 void EXTI4_7_IRQHandler(void)
 {
 	if (std_exti_get_pending_status(USER_BUTTON_EXTI_LINE))
@@ -29,6 +40,11 @@ void EXTI4_7_IRQHandler(void)
 	}
 }
 
+/**
+ * 功能：程序主入口，完成系统与射频初始化并执行 ESB 收发主循环
+ * 参数：无
+ * 返回值：int（主循环永不返回）
+ */
 int main(void)
 {
 	u8 i = 0;
@@ -42,16 +58,16 @@ int main(void)
 	uart_init();
 	bsp_uart_set_half_duplex(UART1);
 
-	std_delayms(450);	// 上电延时 450ms
+	std_delayms(450); /* 上电延时 450ms */
 	YN2410_SpiSelfCheck();
 
 #if Rx_mode
-		YN2410_RxInit();
-	//printf("YN2410 ESB RX init successful!\n");
+	YN2410_RxInit();
+	/* printf("YN2410 ESB 接收模式初始化成功！\n"); */
 #else
-		YN2410_TxInit();
+	YN2410_TxInit();
 	Rf_Data_Buff_Init(Rf_data_buff);
-	//printf("YN2410 ESB TX init successful!\n");
+	/* printf("YN2410 ESB 发送模式初始化成功！\n"); */
 #endif
 
 	while (1)
@@ -67,7 +83,7 @@ int main(void)
 			printf("\n");
 		}
 
-		/* 首次成功收包前，若连续超时约 1000ms（> 300 次）则重新初始化；收到过一次包后永久关闭 */
+		/* 首次成功收包前，若连续超时 1000ms（> 1000 次，1ms/次）则重新初始化；收到过一次包后永久关闭 */
 		if ((!rx_valid_packet_received) && (Rx_Irq_Cnt > YN2410_RX_IRQ_RESET_THRESHOLD))
 		{
 			YN2410_RxInit();
@@ -91,17 +107,21 @@ int main(void)
 			YN2410_TxInit();
 		}
 
-
 		memset(Rf_data_buff, Tx_cnt, Rx_data_len);
 		Tx_cnt++;
-
 #endif
 	}
 }
 
+/**
+ * 功能：初始化首包测试发送数据缓冲区
+ * 参数：data_buff 目标发送数据缓冲区指针
+ * 返回值：无
+ */
 void Rf_Data_Buff_Init(u8 *data_buff)
 {
 	u8 i = 0;
+
 	data_buff[0] = 0xAA;
 	data_buff[1] = 0xBB;
 	data_buff[2] = 0xCC;

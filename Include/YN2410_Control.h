@@ -5,7 +5,7 @@
 #include "YN2410.h"
 #include "uart_bsp.h"
 
-/*************************other_name************************************/
+/************************* 类型别名与位掩码定义 ************************************/
 #define u8 unsigned char
 #define u16 unsigned int
 #define u32 unsigned long int
@@ -30,9 +30,9 @@
 #define DEF_CLR_BIT5 0xDF
 #define DEF_CLR_BIT6 0xBF
 #define DEF_CLR_BIT7 0x7F
-/*********************************************************************/
+/***********************************************************************************/
 
-/************************* 1710 commands ************************************/
+/************************* YN2410 / BMR710 SPI 命令字 ******************************/
 #define R_REGISTER 0x00
 #define W_REGISTER 0x20
 #define R_RX_PAYLOAD 0x61
@@ -50,9 +50,9 @@
 #define WR_REGISTER_ALG 0x00
 #define SPI_4W 0x99
 #define NOP_B 0xFF
-/*******************************************************************************/
+/***********************************************************************************/
 
-/************************* 1710 registers(addresses) ************************************/
+/************************* YN2410 / BMR710 寄存器地址 ******************************/
 #define CONFIG 0x00
 #define EN_AA 0x01
 #define EN_RXADDR 0x02
@@ -85,17 +85,18 @@
 #define FEATURE 0x1D
 #define BASEBAND 0x1E
 #define MISC 0x1F
-/*****************************************************************************************/
+/***********************************************************************************/
+
 #define send_cnt 10
 #define iqr_cnt 100
-#define YN2410_TX_IRQ_TIMEOUT_100US 250u    /* ESB 最大重传 16*(1ms+0.19ms)≈19ms，留 25ms 超时余量 */
-#define YN2410_RX_IRQ_TIMEOUT_100US 30u     /* 与参考 RX 一致：30*100us=3ms 接收窗口 */
+#define YN2410_TX_IRQ_TIMEOUT_100US 250u    /* ESB 最大重传 16*(1ms+0.19ms) 约 19ms，留 25ms 超时余量 */
+#define YN2410_RX_IRQ_TIMEOUT_100US 30u     /* 与参考 RX 一致：30*100us = 3ms 接收窗口 */
 #define YN2410_TX_IRQ_RESET_THRESHOLD 20u   /* TX 连续超时 > 20 次重新初始化（永久生效） */
-#define YN2410_RX_IRQ_RESET_THRESHOLD 300u  /* RX 连续超时 > 300 次（约 1000ms）重新初始化（首次收包后取消） */
+#define YN2410_RX_IRQ_RESET_THRESHOLD 1000u /* RX 非阻塞轮询按 1ms 累加，> 1000 次（1000ms）重新初始化（首次收包后取消） */
 #define YN2410_RX_STARTUP_TIMEOUT_US 200000UL
 #define error_max_cnt 50
 
-#define DR_2M 0 // 仅在配置为 Rate_2M下置1
+#define DR_2M 0 /* 仅在配置为 Rate_2M 速率时置 1 */
 
 #define Rate_1M 0x10
 #define Rate_250K 0x90
@@ -115,31 +116,30 @@
 /* FEATURE (0x1D) 寄存器位定义（详见 BMR710 规格书第 49 页） */
 #define YN2410_FEATURE_MUX_PA_IRQ 0x40 /* bit6: 0=IRQ 引脚输出中断信号, 1=输出 EN_PA 信号 */
 #define YN2410_FEATURE_CE_SEL 0x20     /* bit5: 0=CE 引脚控制, 1=SPI 命令控制 CE (CE_FSPI_ON/OFF) */
-#define YN2410_FEATURE_FIFO_32 0x00    /* bit4:3=00: 数据 FIFO 长度选择 32 byte */
-#define YN2410_FEATURE_FIFO_64 0x08    /* bit4:3=01: 数据 FIFO 长度选择 64 byte */
-#define YN2410_FEATURE_FIFO_128 0x10   /* bit4:3=10: 数据 FIFO 长度选择 128 byte */
-#define YN2410_FEATURE_FIFO_256 0x18   /* bit4:3=11: 数据 FIFO 长度选择 256 byte */
-#define YN2410_FEATURE_EN_DPL 0x04     /* bit2: 1=使能动态 PAYLOAD 长度 */
-#define YN2410_FEATURE_EN_ACK_PAY 0x02 /* bit1: 1=使能 ACK 带 PAYLOAD */
+#define YN2410_FEATURE_FIFO_32 0x00    /* bit4:3=00: 数据 FIFO 长度选择 32 字节 */
+#define YN2410_FEATURE_FIFO_64 0x08    /* bit4:3=01: 数据 FIFO 长度选择 64 字节 */
+#define YN2410_FEATURE_FIFO_128 0x10   /* bit4:3=10: 数据 FIFO 长度选择 128 字节 */
+#define YN2410_FEATURE_FIFO_256 0x18   /* bit4:3=11: 数据 FIFO 长度选择 256 字节 */
+#define YN2410_FEATURE_EN_DPL 0x04     /* bit2: 1=使能动态载荷长度 */
+#define YN2410_FEATURE_EN_ACK_PAY 0x02 /* bit1: 1=使能 ACK 带载荷 */
 #define YN2410_FEATURE_EN_NOACK 0x01   /* bit0: 1=使能 W_TX_PAYLOAD_NOACK 命令 */
 
 /*
- * RX FIFO diagnostic experiments.
- * Enable exactly one experiment at a time. Set both to 0 for normal code.
- * Experiment 1: wait for RX_FULL, then read one payload at a time.
- * Experiment 2: wait for RX_FULL, drain all valid payloads, then inspect
- *               repeated invalid reads while RX_EMPTY remains isolated.
+ * 接收 FIFO 诊断实验开关：
+ * 正常运行时均保持为 0；开启诊断时每次仅允许启用一项。
+ * 实验 1：等待 RX_FULL 后逐包读取有效载荷；
+ * 实验 2：等待 RX_FULL 后排空有效载荷并检查空 FIFO 读行为。
  */
 #define RX_FIFO_TEST_1 0
 #define RX_FIFO_TEST_2 0
 #define TX_DIAGNOSTIC_TEST 0
 
 #if (RX_FIFO_TEST_1 && RX_FIFO_TEST_2)
-#error "Enable only one RX FIFO experiment"
+#error "只能启用一个 RX FIFO 诊断实验"
 #endif
 
 #if (TX_DIAGNOSTIC_TEST && (RX_FIFO_TEST_1 || RX_FIFO_TEST_2))
-#error "TX diagnostic and RX FIFO experiments are mutually exclusive"
+#error "TX 诊断实验与 RX FIFO 诊断实验互斥，不能同时开启"
 #endif
 
 #define RX_FIFO_TEST_MAX_PACKETS 8
@@ -148,8 +148,8 @@
 #define RX_FIFO_EMPTY_MASK 0x01
 #define RX_FIFO_FULL_MASK 0x02
 #define RX_DR_MASK 0x40
-#define RX_P_NO_MASK 0x0E /* STATUS[3:1]：可读 payload 的 pipe 号 */
-#define RX_P_NO_P0 0x00   /* 000：pipe0 有包 */
+#define RX_P_NO_MASK 0x0E /* STATUS[3:1]：可读载荷对应的通道号 */
+#define RX_P_NO_P0 0x00   /* 000：通道 0 有可读数据包 */
 #define RX_IRQ_RPD_MASK 0x01
 #define TX_FIFO_EMPTY_MASK 0x10
 #define MAX_RT_MASK 0x10
@@ -164,26 +164,28 @@
 #define IRQ_PIN GPIO_PIN_5
 #define IRQ_PORT GPIOA
 
-/* 逻辑分析仪测试点：每发完一个包翻转一次 */
+/* 逻辑分析仪测试点：每次发送完成触发中断时翻转一次 */
 #define TEST_PIN_PORT GPIOC
 #define TEST_PIN GPIO_PIN_1
 
-#define read_IRQ() {std_gpio_get_input_pin(IRQ_PORT, IRQ_PIN)}
+#define read_IRQ() (std_gpio_get_input_pin(IRQ_PORT, IRQ_PIN))
 
 #define EN_PIN GPIO_PIN_4
 #define EN_PORT GPIOA
 
 #define Ce_On()                            \
-    {                                      \
-        std_gpio_set_pin(EN_PORT, EN_PIN); \
-    }
+	do                                     \
+	{                                      \
+		std_gpio_set_pin(EN_PORT, EN_PIN); \
+	} while (0)
+
 #define Ce_Off()                             \
-    {                                        \
-        std_gpio_reset_pin(EN_PORT, EN_PIN); \
-    }
+	do                                       \
+	{                                        \
+		std_gpio_reset_pin(EN_PORT, EN_PIN); \
+	} while (0)
 
 #define CE_debug 1
-
 #define dedug_mode 0
 
 extern unsigned char Rf_data_buff[20];
@@ -191,12 +193,11 @@ extern unsigned char Rf_ack_rx_buff[20];
 extern unsigned char Rf_ack_tx_buff[20];
 extern unsigned int error_cnt;
 extern u8 Tx_Irq_Cnt;               /* TX 连续未触发 IRQ 超时计数 */
-extern u16 Rx_Irq_Cnt;              /* RX 连续未收到包超时计数（约 3.3ms/次，300 次约 1000ms） */
+extern u16 Rx_Irq_Cnt;              /* RX 非阻塞轮询超时计数（1ms/次，> 1000 次约 1000ms） */
 extern u8 rx_valid_packet_received; /* 收到过正确包后置 1，永久关闭 RX 连续超时复位机制 */
 extern u8 yn2410_last_status;       /* 最近一次中断读取到的 STATUS 寄存器值 */
 extern u8 yn2410_last_fifo_status;  /* 最近一次中断读取到的 FIFO_STATUS 寄存器值 */
 
-void YN2410_power_on_success(void);
 void YN2410_SpiSelfCheck(void);
 void YN2410_init(void);
 void YN2410_TxInit(void);

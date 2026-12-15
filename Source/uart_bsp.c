@@ -1,66 +1,57 @@
 /************************************************************************************************/
 /**
-* @file               uart_bsp.c
-* @author             MCU Ecosystem Development Team
-* @brief              UART BSPº¯Êı£¬ÊµÏÖÁËUARTÔÚµ¥Ïß°ëË«¹¤Ä£Ê½ÏÂµÄÍ¨ĞÅ¡£
-*
-*
-**************************************************************************************************
-* @attention
-* Copyright (c) CEC Huada Electronic Design Co.,Ltd. All rights reserved.
-*
-**************************************************************************************************
-*/
+ * æ–‡ä»¶ï¼šuart_bsp.c
+ * è¯´æ˜ï¼šUART æ¿çº§æ”¯æŒå‡½æ•°ï¼Œå®ç°å•çº¿åŠåŒå·¥æ¨¡å¼é…ç½®åŠæ”¶å‘æµ‹è¯•ã€‚
+ */
+/************************************************************************************************/
 
-/*------------------------------------------includes--------------------------------------------*/
+/*------------------------------------------å¤´æ–‡ä»¶å¼•ç”¨------------------------------------------*/
 #include "uart_bsp.h"
 
-/*-------------------------------------------define---------------------------------------------*/
-#define BUF_LEN   8
+/*-------------------------------------------å®å®šä¹‰---------------------------------------------*/
+#define BUF_LEN 8
 
-/*--------------------------------------------variables-----------------------------------------*/
+/*--------------------------------------------å…¨å±€å˜é‡------------------------------------------*/
 uint8_t g_tx_buffer[BUF_LEN] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88};
 uint8_t g_rx_buffer[BUF_LEN] = {0};
 
-/*-------------------------------------------functions------------------------------------------*/
+/*-------------------------------------------å‡½æ•°å®šä¹‰-------------------------------------------*/
 
 /**
-* @brief  ÅäÖÃUARTÎªµ¥Ïß°ëË«¹¤Ä£Ê½
-* @param  uartx ·¢ËÍUARTÍâÉè
-*             @arg UART1
-*             @arg UART2
-* @retval ÎŞ
-*/
+ * åŠŸèƒ½ï¼šé…ç½®æŒ‡å®š UART ä¸ºå•çº¿åŠåŒå·¥æ¨¡å¼å¹¶ä½¿èƒ½å¤–è®¾
+ * å‚æ•°ï¼šuartx ç›®æ ‡ UART å¤–è®¾æŒ‡é’ˆï¼ˆUART1 æˆ– UART2ï¼‰
+ * è¿”å›å€¼ï¼šæ— 
+ */
 void bsp_uart_set_half_duplex(UART_t *uartx)
 {
-    /* Ê¹ÄÜµ¥Ïß°ëË«¹¤ */
-    std_uart_half_duplex_enable(uartx);
-    std_uart_enable(uartx);
-}    
+	/* ä½¿èƒ½å•çº¿åŠåŒå·¥ */
+	std_uart_half_duplex_enable(uartx);
+	std_uart_enable(uartx);
+}
 
 /**
-* @brief  ÔÚµ¥Ïß°ëË«¹¤Ä£Ê½ÏÂ£¬UART1ºÍUART2Ö®¼ä·¢ËÍºÍ½ÓÊÕÊı¾İ
-* @param  tx_uartx ·¢ËÍUARTÍâÉè
-*             @arg UART1
-*             @arg UART2
-* @param  rx_uartx ½ÓÊÕUARTÍâÉè
-*             @arg UART1
-*             @arg UART2
-* @note   µ±tx_uartxÊÇUART1Ê±,rx_uartxÓ¦¸ÃÊÇUART2,·´Ö®ÒàÈ»¡£
-* @retval ÎŞ
-*/
-void bsp_uart_tx_rx(UART_t *tx_uartx,UART_t *rx_uartx)
-{    
-    for(int i = 0; i < BUF_LEN; i++)
-    {
-        /* ²éÑ¯·¢ËÍ */
-        while(!std_uart_get_flag(tx_uartx,UART_FLAG_TXE));
+ * åŠŸèƒ½ï¼šåœ¨å•çº¿åŠåŒå·¥æ¨¡å¼ä¸‹æ‰§è¡Œä¸¤ä¸ª UART ä¹‹é—´çš„æ”¶å‘æµ‹è¯•
+ * å‚æ•°ï¼štx_uartx å‘é€ç«¯ UART å¤–è®¾æŒ‡é’ˆï¼›rx_uartx æ¥æ”¶ç«¯ UART å¤–è®¾æŒ‡é’ˆ
+ * è¿”å›å€¼ï¼šæ— 
+ */
+void bsp_uart_tx_rx(UART_t *tx_uartx, UART_t *rx_uartx)
+{
+	int i = 0;
 
-        std_uart_tx_write_data(tx_uartx, g_tx_buffer[i]);
-        
-        /* ²éÑ¯½ÓÊÕ */
-        while(!std_uart_get_flag(rx_uartx,UART_FLAG_RXNE));
-         
-        g_rx_buffer[i]= std_uart_rx_read_data(rx_uartx);
-    }
+	for (i = 0; i < BUF_LEN; i++)
+	{
+		/* æŸ¥è¯¢å‘é€ç¼“å†²åŒºç©ºæ ‡å¿— */
+		while (!std_uart_get_flag(tx_uartx, UART_FLAG_TXE))
+		{
+		}
+
+		std_uart_tx_write_data(tx_uartx, g_tx_buffer[i]);
+
+		/* æŸ¥è¯¢æ¥æ”¶ç¼“å†²åŒºéç©ºæ ‡å¿— */
+		while (!std_uart_get_flag(rx_uartx, UART_FLAG_RXNE))
+		{
+		}
+
+		g_rx_buffer[i] = std_uart_rx_read_data(rx_uartx);
+	}
 }
