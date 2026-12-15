@@ -16,8 +16,8 @@ unsigned char success_flag = 0x00; /* 接收成功标志 */
 u8 Rx_success_flag = 0x00;
 u16 receive_error_cnt = 0x00;
 u8 error_fifo_flag = 0x00;
-u8 rx_valid_packet_received = 0; /* 只在首次正确收包时置位，永久关闭 RX 超时复位保护 */
-static u32 rx_wait_start_us = 0; /* 接收轮询微秒计时起点 */
+u8 rx_valid_packet_received = 0; /* 本次初始化后是否已收到有效数据：1=已收到，0=未收到 */
+static u32 rx_wait_start_us = 0; /* RX 3 秒固定周期自恢复计时起点 */
 static u8 last_ack_tx_buff[20] = {0x00};
 static u8 last_ack_tx_len = 0;
 
@@ -168,11 +168,11 @@ static u8 YN2410_CheckAndUpdateAckCache(u8 *ack_tx_buff, u8 data_len)
 }
 
 /**
- * 功能：统一执行命令 CE 关闭、清 FIFO、重装缓存的 ACK 载荷并重新开启命令 CE
- * 参数：clear_rx_fifo 非 0 时同步清空 RX FIFO，0 时仅清空 TX FIFO
+ * 功能：统一执行命令 CE 关闭、按需清 RX FIFO、按需清 TX FIFO 并重装 ACK 载荷，最后重新开启命令 CE
+ * 参数：clear_rx_fifo 非 0 时清空 RX FIFO；reload_ack 非 0 时清空 TX FIFO 并重装缓存的 ACK 载荷
  * 返回值：无
  */
-static void YN2410_ReloadRxAckAndCe(u8 clear_rx_fifo)
+static void YN2410_ReloadRxAckAndCe(u8 clear_rx_fifo, u8 reload_ack)
 {
 	YN2410_CeOff_By_Order();
 	std_delayus(100);
@@ -181,11 +181,14 @@ static void YN2410_ReloadRxAckAndCe(u8 clear_rx_fifo)
 	{
 		YN2410_Clear_RxFifo();
 	}
-	YN2410_Clear_TxFifo();
 
-	if (last_ack_tx_len > 0)
+	if (reload_ack)
 	{
-		YN2410_Write_AckPayload(last_ack_tx_buff, last_ack_tx_len);
+		YN2410_Clear_TxFifo();
+		if (last_ack_tx_len > 0)
+		{
+			YN2410_Write_AckPayload(last_ack_tx_buff, last_ack_tx_len);
+		}
 	}
 
 	YN2410_CeOn_By_Order();
@@ -193,7 +196,7 @@ static void YN2410_ReloadRxAckAndCe(u8 clear_rx_fifo)
 }
 
 /**
- * 功能：执行 ESB 非阻塞接收（不死等 IRQ；ACK 无变化时不重复写，收包或 ACK 变化时统一重装并重启 CE）
+ * 功能：执行 ESB 非阻塞接收（触发 IRQ 即清 RX FIFO 并重启 CE；仅收到有效包或 ACK 变化时刷新 ACK 载荷）
  * 参数：rx_buff 接收数据缓冲区指针；ack_tx_buff 待回复的 ACK 载荷缓冲区指针；data_len 数据长度
  * 返回值：1 表示成功收到有效数据包，0 表示当前未收到有效包
  */
@@ -206,15 +209,12 @@ u8 Rf_Server_Rx_Ack(u8 *rx_buff, u8 *ack_tx_buff, u8 data_len)
 	if (std_gpio_get_input_pin(IRQ_PORT, IRQ_PIN) == 0)
 	{
 		irq_triggered = 1;
-		std_delayms(1); /* 等待芯片自动回发 ACK 及载荷完成 */
-
 		yn2410_last_status = YN2410_Read_reg(R_REGISTER + STATUS);
 		if (yn2410_last_status & RX_DR_MASK)
 		{
+			std_delayms(1); /* 等待芯片自动回发 ACK 及载荷完成 */
 			rev_flag = 1;
-			Rx_Irq_Cnt = 0;
-			rx_valid_packet_received = 1; /* 首次正确收包后永久关闭 RX 超时复位机制 */
-			error_cnt = 0;
+			rx_valid_packet_received = 1; /* 标记本次初始化后已收到有效数据，不重置 3 秒固定周期计时 */
 
 			if (rx_buff != NULL)
 			{
@@ -227,22 +227,11 @@ u8 Rf_Server_Rx_Ack(u8 *rx_buff, u8 *ack_tx_buff, u8 data_len)
 		YN2410_ClearIrq();
 		std_delayus(100);
 	}
-	else if (!rx_valid_packet_received)
-	{
-		/* 首次收包前按 1ms 累加 Rx_Irq_Cnt，供主循环 1000ms 超时复位判断 */
-		if ((u32)(get_system_time_us() - rx_wait_start_us) >= 1000UL)
-		{
-			rx_wait_start_us = get_system_time_us();
-			if (Rx_Irq_Cnt < 0xFFFF)
-			{
-				Rx_Irq_Cnt++;
-			}
-		}
-	}
 
+	/* 触发 IRQ 时重启 CE 并清 RX FIFO；仅在收到有效包或 ACK 更新时清 TX FIFO 并重装 ACK 载荷 */
 	if (irq_triggered || ack_changed)
 	{
-		YN2410_ReloadRxAckAndCe(irq_triggered);
+		YN2410_ReloadRxAckAndCe(irq_triggered, (rev_flag || ack_changed));
 	}
 
 	return rev_flag;
@@ -395,7 +384,7 @@ void YN2410_TxInit(void)
 }
 
 /**
- * 功能：执行 ESB 接收模式完整初始化（进入 STB3 并开启命令 CE；清零 ACK 缓存以便首次轮询自动装填）
+ * 功能：执行 ESB 接收模式完整初始化（进入 STB3 并开启命令 CE；重置自恢复状态与 3 秒固定周期计时）
  * 参数：无
  * 返回值：无
  */
@@ -416,7 +405,45 @@ void YN2410_RxInit(void)
 	std_delayus(100);
 
 	Rx_Irq_Cnt = 0;
+	rx_valid_packet_received = 0; /* 每次初始化或异常恢复后均回到“未收到过有效数据”状态 */
 	rx_wait_start_us = get_system_time_us();
+}
+
+/**
+ * 功能：RF 接收 3 秒固定周期自恢复检查（未收过有效包直接重初始化；已收过有效包则校验 CONFIG 是否为 0xBF）
+ * 参数：无
+ * 返回值：无
+ */
+void YN2410_RxSelfRecoveryCheck(void)
+{
+	u8 config_val = 0;
+
+	/* 无符号差值兼容微秒计时器回绕，固定每 3 秒检查一次，中途收到数据不重新计时 */
+	if ((u32)(get_system_time_us() - rx_wait_start_us) < YN2410_RX_CHECK_PERIOD_US)
+	{
+		return;
+	}
+
+	if (!rx_valid_packet_received)
+	{
+		/* 情况 1：还没收到过有效数据，直接重新初始化 RF 芯片并重新开始 3 秒计时 */
+		YN2410_RxInit();
+	}
+	else
+	{
+		/* 情况 2：已经收到过有效数据，读取 CONFIG 寄存器确认是否仍为 0xBF */
+		config_val = YN2410_Read_reg(R_REGISTER + CONFIG);
+		if (config_val == YN2410_RX_CONFIG_EXPECTED)
+		{
+			/* 芯片工作正常，不做初始化，推进下一轮 3 秒固定周期 */
+			rx_wait_start_us = get_system_time_us();
+		}
+		else
+		{
+			/* 配置寄存器异常，立即重新初始化 RF 芯片并回到情况 1 */
+			YN2410_RxInit();
+		}
+	}
 }
 
 /**

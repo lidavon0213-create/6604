@@ -92,7 +92,8 @@
 #define YN2410_TX_IRQ_TIMEOUT_100US 250u    /* ESB 最大重传 16*(1ms+0.19ms) 约 19ms，留 25ms 超时余量 */
 #define YN2410_RX_IRQ_TIMEOUT_100US 30u     /* 与参考 RX 一致：30*100us = 3ms 接收窗口 */
 #define YN2410_TX_IRQ_RESET_THRESHOLD 20u   /* TX 连续超时 > 20 次重新初始化（永久生效） */
-#define YN2410_RX_IRQ_RESET_THRESHOLD 1000u /* RX 非阻塞轮询按 1ms 累加，> 1000 次（1000ms）重新初始化（首次收包后取消） */
+#define YN2410_RX_CHECK_PERIOD_US 3000000UL /* RX 自恢复固定检查周期：3 秒（中途收包不重新计时） */
+#define YN2410_RX_CONFIG_EXPECTED 0xBF      /* RX 正常工作（STB3）时 CONFIG 寄存器期望值 */
 #define YN2410_RX_STARTUP_TIMEOUT_US 200000UL
 #define error_max_cnt 50
 
@@ -193,8 +194,8 @@ extern unsigned char Rf_ack_rx_buff[20];
 extern unsigned char Rf_ack_tx_buff[20];
 extern unsigned int error_cnt;
 extern u8 Tx_Irq_Cnt;               /* TX 连续未触发 IRQ 超时计数 */
-extern u16 Rx_Irq_Cnt;              /* RX 非阻塞轮询超时计数（1ms/次，> 1000 次约 1000ms） */
-extern u8 rx_valid_packet_received; /* 收到过正确包后置 1，永久关闭 RX 连续超时复位机制 */
+extern u16 Rx_Irq_Cnt;              /* RX 超时辅助计数（保留兼容） */
+extern u8 rx_valid_packet_received; /* 本次初始化后是否已收到过有效数据（1=已收到，0=未收到） */
 extern u8 yn2410_last_status;       /* 最近一次中断读取到的 STATUS 寄存器值 */
 extern u8 yn2410_last_fifo_status;  /* 最近一次中断读取到的 FIFO_STATUS 寄存器值 */
 
@@ -202,6 +203,7 @@ void YN2410_SpiSelfCheck(void);
 void YN2410_init(void);
 void YN2410_TxInit(void);
 void YN2410_RxInit(void);
+void YN2410_RxSelfRecoveryCheck(void);
 void YN2410_RxStartupCheck(void);
 
 void YN2410_CeOn_By_Order(void);

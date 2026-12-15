@@ -83,11 +83,8 @@ int main(void)
 			printf("\n");
 		}
 
-		/* 首次成功收包前，若连续超时 1000ms（> 1000 次，1ms/次）则重新初始化；收到过一次包后永久关闭 */
-		if ((!rx_valid_packet_received) && (Rx_Irq_Cnt > YN2410_RX_IRQ_RESET_THRESHOLD))
-		{
-			YN2410_RxInit();
-		}
+		/* 每隔 3 秒固定周期执行一次 RF 接收自恢复状态检查 */
+		YN2410_RxSelfRecoveryCheck();
 #else
 		memset(Rf_ack_rx_buff, 0, Rx_data_len);
 
